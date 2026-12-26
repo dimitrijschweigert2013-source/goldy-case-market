@@ -74,3 +74,13 @@ export function pickTarget<T extends { value: number }>(
   }
   return best;
 }
+
+/** Height of the horizontal waterline for the matching fraction of the ring perimeter. */
+export function liquidLevel(chance: number): number {
+  return 50 + 41 * Math.cos(Math.PI * Math.max(0, Math.min(1, chance)));
+}
+
+/** Rotate the start of the winning arc so its centre is at the bottom. */
+export function wheelOrigin(chance: number): number {
+  return 180 - 180 * Math.max(0, Math.min(1, chance));
+}

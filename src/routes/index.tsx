@@ -29,16 +29,16 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "MysteryDrop – MM2 Skin Upgrader" },
+      { title: "BrainDrop — Апгрейд брейнротов" },
       {
         name: "description",
         content:
-          "Stake your MM2 knives and guns, pick a target and let the pointer decide. Godlies, Chromas and Ancients.",
+          "Stake your BrainDrop knives and guns, pick a target and let the pointer decide. Godlies, Chromas and Ancients.",
       },
-      { property: "og:title", content: "MysteryDrop – MM2 Skin Upgrader" },
+      { property: "og:title", content: "BrainDrop — Апгрейд брейнротов" },
       {
         property: "og:description",
-        content: "Stake your MM2 skins, pick a target and let the pointer decide.",
+        content: "Stake your BrainDrop skins, pick a target and let the pointer decide.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -144,8 +144,9 @@ function UpgraderPage() {
 
   return (
     <main className="mx-auto max-w-7xl px-3 py-4 sm:px-4 sm:py-6">
+      <div className="mb-5 flex items-end justify-between"><div><p className="mb-1 text-xs font-semibold uppercase tracking-[0.24em] text-gold">BRAINDROP / АПГРЕЙД</p><h1 className="text-3xl font-bold sm:text-4xl">Пора на новый уровень</h1><p className="mt-2 text-sm text-muted-foreground">Один брейнрот. Новая цель. Твой шанс.</p></div></div>
       {/* Upgrade stage */}
-      <section className="stage grid grid-cols-2 gap-3 p-3 sm:gap-4 sm:p-5 md:grid-cols-[1fr_minmax(0,340px)_1fr] md:items-center md:p-6">
+      <section className="stage grid grid-cols-2 gap-3 p-3 sm:gap-4 sm:p-5 md:grid-cols-[1fr_260px_1fr] md:items-center md:p-6">
         <ItemSlot
           className="order-1"
           icon={<Backpack className="h-3.5 w-3.5" />}
@@ -158,7 +159,7 @@ function UpgraderPage() {
 
         {/* Wheel */}
         <div className="order-3 col-span-2 flex w-full flex-col items-center gap-3 md:order-2 md:col-span-1">
-          <div className="w-full max-w-[300px] md:max-w-[340px]">
+          <div className="w-full max-w-[240px]">
             <UpgradeWheel
               chance={spinning || result ? lastChance : chance}
               rotation={rotation}
@@ -356,31 +357,16 @@ function ItemSlot({
           </button>
         )}
       </div>
-      <div
-        data-tier={skin?.tier}
-        className={cn("slot relative grid aspect-square w-full max-w-[240px] place-items-center", skin && "slot-filled")}
-      >
+      <div className={cn("slot relative flex aspect-square w-full max-w-[280px] flex-col items-center rounded-2xl p-4", skin && "slot-filled")}>
         {skin ? (
-          <img
-            key={skin.id}
-            src={skin.image}
-            alt={skin.name}
-            className="animate-pop-in h-[72%] w-[72%] -rotate-12 object-contain drop-shadow-[0_10px_14px_rgb(0_0_0/0.55)]"
-          />
-        ) : (
-          <span className="px-4 text-center text-xs text-muted-foreground">{empty}</span>
-        )}
-      </div>
-      <div data-tier={skin?.tier} className="flex min-h-[54px] w-full flex-col items-center text-center">
-        {skin && (
           <>
-            <span className="tier-text text-[10px] font-semibold uppercase tracking-wider">{TIER_LABEL[skin.tier]}</span>
-            <span className="w-full truncate font-display text-sm font-semibold leading-tight sm:text-base">{skin.name}</span>
-            <span className="mt-0.5 flex items-center gap-1 font-display text-sm font-semibold tabular-nums text-gold">
-              <Robux className="h-3.5 w-3.5" /> {fmt(skin.value)}
-            </span>
+            <div className="z-10 w-full text-center">
+              <div className="truncate font-display text-sm font-semibold text-foreground sm:text-lg">{skin.name}</div>
+              <div className="mt-1 flex items-center justify-center gap-1 text-sm font-semibold text-foreground"><Robux className="h-3.5 w-3.5" />{fmt(skin.value)}</div>
+            </div>
+            <img key={skin.id} src={skin.image} alt={skin.name} width={256} height={256} className="mt-auto h-[65%] w-[80%] object-contain" />
           </>
-        )}
+        ) : <span className="m-auto px-2 text-center text-xs text-muted-foreground">{empty}</span>}
       </div>
     </div>
   );

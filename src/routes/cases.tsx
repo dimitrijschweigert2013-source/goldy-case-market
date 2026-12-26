@@ -20,10 +20,10 @@ import type { Skin } from "@/lib/skins";
 export const Route = createFileRoute("/cases")({
   head: () => ({
     meta: [
-      { title: "Open MM2 Cases | MysteryDrop" },
-      { name: "description", content: "Open Penny, Godly, Chroma and Ancient cases and win real MM2 knives and guns." },
-      { property: "og:title", content: "Open MM2 Cases | MysteryDrop" },
-      { property: "og:description", content: "Open MM2 cases and win Godlies, Chromas and Ancients." },
+      { title: "BrainDrop — Кейсы" },
+      { name: "description", content: "Open Penny, Godly, Chroma and Ancient cases and win real BrainDrop knives and guns." },
+      { property: "og:title", content: "BrainDrop — Кейсы" },
+      { property: "og:description", content: "Open BrainDrop cases and win Godlies, Chromas and Ancients." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

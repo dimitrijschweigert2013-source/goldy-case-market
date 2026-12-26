@@ -1,4 +1,3 @@
-import bgImg from "@/assets/mm2-background.jpg";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -87,10 +86,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "MysteryDrop" },
-      { name: "description", content: "Open MM2 cases, upgrade your knives and guns and deposit with crypto or skins." },
-      { property: "og:title", content: "MysteryDrop" },
-      { property: "og:description", content: "Open MM2 cases, upgrade your knives and guns and deposit with crypto or skins." },
+      { title: "BrainDrop" },
+      { name: "description", content: "BrainDrop — кейсы, апгрейды и коллекция брейнротов." },
+      { property: "og:title", content: "BrainDrop" },
+      { property: "og:description", content: "BrainDrop — кейсы, апгрейды и коллекция брейнротов." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -116,15 +115,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="ru">
       <head>
         <HeadContent />
       </head>
       <body>
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-          <img src={bgImg} alt="" className="h-full w-full scale-110 object-cover opacity-50 blur-[3px]" />
-          <div className="absolute inset-0 bg-background/60" />
-        </div>
         {children}
         <Scripts />
       </body>

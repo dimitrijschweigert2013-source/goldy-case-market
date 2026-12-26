@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/history")({
   head: () => ({
     meta: [
-      { title: "History – MysteryDrop" },
-      { name: "description", content: "Every MM2 case you opened, every upgrade, sale and deposit on MysteryDrop." },
-      { property: "og:title", content: "History – MysteryDrop" },
+      { title: "BrainDrop — История" },
+      { name: "description", content: "Every BrainDrop case you opened, every upgrade, sale and deposit on BrainDrop." },
+      { property: "og:title", content: "BrainDrop — История" },
       { property: "og:description", content: "Your case drops, upgrades, sales and deposits in one list." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

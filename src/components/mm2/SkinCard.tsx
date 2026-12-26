@@ -1,4 +1,4 @@
-import { Check, Crosshair, Sword } from "lucide-react";
+import { Check, Brain } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Robux } from "@/components/mm2/Robux";
 import { TIER_LABEL, type Skin } from "@/lib/skins";
@@ -15,7 +15,7 @@ type Props = {
 export function SkinCard({ skin, active, disabled, onClick, badge }: Props) {
   const { fmt } = useLang();
   const Comp = onClick ? "button" : "div";
-  const KindIcon = skin.kind === "Waffe" ? Crosshair : Sword;
+  const KindIcon = Brain;
   return (
     <Comp
       type={onClick ? "button" : undefined}
@@ -47,11 +47,9 @@ export function SkinCard({ skin, active, disabled, onClick, badge }: Props) {
         {badge && !active && <span className="absolute right-1.5 top-1.5">{badge}</span>}
       </div>
       <div className="flex flex-col px-2 pb-2 pt-1">
-        <span className="tier-text text-[10px] font-semibold uppercase tracking-wider">
-          {TIER_LABEL[skin.tier]}
-        </span>
+        
         <span className="truncate text-[13px] font-semibold leading-tight">{skin.name}</span>
-        <span className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-gold">
+        <span className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-foreground">
           <Robux className="h-3 w-3" />
           {fmt(skin.value)}
         </span>

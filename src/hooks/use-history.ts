@@ -1,7 +1,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { pushEntry, type HistoryEntry, type NewHistoryEntry } from "@/lib/history";
 
-const KEY = "mysterydrop-history-v1";
+const KEY = "braindrop-history-v1";
 const EMPTY: HistoryEntry[] = [];
 const listeners = new Set<() => void>();
 let cacheRaw: string | null = null;

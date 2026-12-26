@@ -1,26 +1,8 @@
 # Roadmap
 
-- [x] Import uploaded project
-- [x] Remove free case
-- [x] Case reel: small markers top/bottom, lands on item center, winner grows
-- [x] Remove line from notifications
-- [x] Translate everything (EN/DE/RU), remove "just for fun" text
-- [x] Promo codes
-- [x] Deposit via crypto and skins
-- [x] Case images share Godly chest shape
-- [x] Orange/yellow colors, fox mascot logo
-- [ ] Real-money payments — blocked: needs gambling licence, licensed crypto processor and age checks from the user
-- [x] Promo code HAPPYNEWYEAR = 5 Robux, once per player
-- [x] Skin deposits: coming soon
-- [x] Crypto: BTC + LTC only, live price, shows how much to send
-- [x] 1 Robux = 1 euro cent, StarPets EUR prices 1:1
-- [ ] Live skin prices (auto-updating) — not done; prices are today's StarPets snapshot
-- [ ] Case prices +20%
-- [ ] Themed case designs (webs, snow, ...) for every case + new fox-with-chest logo
-- [ ] Case skins not cut off, tilted ~20°
-- [ ] History page (case drops, upgrades, sales, deposits, promo)
-- [ ] Skin pictures work on Vercel (bundled files)
-- [ ] Upgrader: one skin for one target, value under name, x2/x4/x8 and 35/55/75% buttons
-- [ ] Better, less "AI" sounds
-- [ ] Overall design closer to case sites (Hellcase/SkinBro/upgrader style)
-- [ ] Phone: no zoomed-out page, logo not squashed
+- [ ] BrainDrop: full public Brainrot catalog and exact TOK source prices
+- [ ] Original BrainDrop logo and closed themed cases without floating items
+- [ ] Russian-only interface and uniform item text, no rarity strips
+- [ ] Compact upgrader, top-of-box item labels, wide pointer and bottom-up thick winning ring
+- [ ] Verify desktop/mobile, catalog images, cases and upgrade history
+- [ ] Real TOK payments — waiting for TOK/EUR rate and a compliant payment setup; not enabled

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpCircle, Backpack, Box, ChevronDown, History, Plus } from "lucide-react";
-import logo from "@/assets/logo-mascot.webp";
+import logo from "@/assets/logo-braindrop.webp";
 import { Robux } from "./Robux";
 import { Flag } from "./Flag";
 import { DepositDialog } from "./DepositDialog";
@@ -33,13 +33,13 @@ export function SiteHeader() {
           <Link to="/" className="flex shrink-0 items-center gap-2">
             <img
               src={logo}
-              alt="MysteryDrop"
+              alt="BrainDrop"
               width={48}
               height={48}
               className="aspect-square h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12"
             />
             <span className="hidden font-display text-xl font-bold tracking-wide lg:inline">
-              Mystery<span className="text-brand">Drop</span>
+              Brain<span className="text-brand">Drop</span>
             </span>
           </Link>
 
@@ -67,22 +67,7 @@ export function SiteHeader() {
                 <Plus /> <span className="hidden md:inline">{t("nav.deposit")}</span>
               </Button>
             </div>
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                aria-label={t("nav.language")}
-                className="flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-              >
-                <Flag lang={lang} />
-                <ChevronDown className="h-3.5 w-3.5" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                {LANGS.map((l) => (
-                  <DropdownMenuItem key={l.id} onSelect={() => setLang(l.id)} className={l.id === lang ? "bg-accent" : undefined}>
-                    <Flag lang={l.id} /> {l.label}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+
           </div>
         </div>
         <DepositDialog open={depositOpen} onOpenChange={setDepositOpen} />

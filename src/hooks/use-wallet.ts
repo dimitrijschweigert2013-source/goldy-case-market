@@ -1,6 +1,6 @@
 import { useCallback, useSyncExternalStore } from "react";
 
-const KEY = "mysterydrop-robux-v2";
+const KEY = "braindrop-tok-v1";
 /** New players start empty and add balance via deposit or promo code. */
 export const START_BALANCE = 0;
 const listeners = new Set<() => void>();

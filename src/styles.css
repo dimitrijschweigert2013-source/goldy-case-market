@@ -87,9 +87,9 @@
 :root {
   --radius: 0.5rem;
   /* Warm charcoal base with an orange → yellow brand */
-  --background: oklch(0.15 0.012 55);
+  --background: oklch(0.135 0.006 260);
   --foreground: oklch(0.96 0.01 80);
-  --card: oklch(0.185 0.016 55);
+  --card: oklch(0.18 0.008 260);
   --card-foreground: oklch(0.96 0.01 80);
   --popover: oklch(0.19 0.016 55);
   --popover-foreground: oklch(0.96 0.01 80);
@@ -107,7 +107,7 @@
   --input: oklch(0.27 0.02 55);
   --ring: oklch(0.76 0.18 58);
 
-  --surface: oklch(0.17 0.014 55);
+  --surface: oklch(0.16 0.008 260);
   --win: oklch(0.78 0.18 145);
   --lose: oklch(0.63 0.21 22);
   /* brand: yellow highlight and deep orange */
@@ -189,38 +189,19 @@
 
 @utility skin-card {
   position: relative;
-  border-radius: var(--radius);
-  background: linear-gradient(180deg, var(--surface), color-mix(in oklab, var(--tier) 7%, var(--surface)));
+  border-radius: 12px;
+  background: var(--surface);
   border: 1px solid var(--border);
-  box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--tier) 70%, transparent);
-  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
-  &:hover:not(:disabled) {
-    border-color: color-mix(in oklab, var(--tier) 60%, var(--border));
-  }
+  transition: border-color 0.15s ease, transform 0.15s ease;
+  &:hover:not(:disabled) { border-color: var(--muted-foreground); }
 }
 @utility skin-card-active {
   border-color: var(--gold) !important;
   background: color-mix(in oklab, var(--gold) 8%, var(--surface));
 }
-@utility skin-glow {
-  background: radial-gradient(circle at 50% 60%, color-mix(in oklab, var(--tier) 32%, transparent), transparent 65%);
-}
-@utility tier-text {
-  color: var(--tier);
-}
-@utility tier-bar {
-  background: var(--tier);
-}
-[data-tier="chroma"] .tier-text {
-  background: var(--gradient-chroma);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-[data-tier="chroma"] .tier-bar {
-  background: var(--gradient-chroma);
-}
-
+@utility skin-glow { background: var(--surface); }
+@utility tier-text { color: var(--foreground); }
+@utility tier-bar { display: none; }
 @utility text-chroma {
   background: var(--gradient-chroma);
   -webkit-background-clip: text;
@@ -258,11 +239,8 @@
 }
 @utility slot-filled {
   border-style: solid;
-  border-color: color-mix(in oklab, var(--tier) 45%, var(--border));
-  background:
-    radial-gradient(circle at 50% 55%, color-mix(in oklab, var(--tier) 38%, transparent), transparent 68%),
-    var(--surface);
-  box-shadow: inset 0 -3px 0 var(--tier), 0 0 30px -12px var(--tier);
+  border-color: var(--border);
+  background: radial-gradient(circle at 50% 70%, color-mix(in oklab, var(--gold-deep) 10%, transparent), transparent 70%), var(--surface);
 }
 /* Header links: gradient bar under the active page */
 @utility nav-link {

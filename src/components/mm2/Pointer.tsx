@@ -4,10 +4,10 @@ import { cn } from "@/lib/utils";
 export function Pointer({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 60 100" preserveAspectRatio="none" className={cn("drop-shadow-lg", className)} aria-hidden="true">
-      <polygon points="10,6 30,22 30,94" fill="var(--pointer-deep)" />
-      <polygon points="30,22 50,6 30,94" fill="var(--pointer)" />
+      <polygon points="3,8 30,15 30,85" fill="var(--pointer-deep)" />
+      <polygon points="30,15 57,8 30,85" fill="var(--pointer)" />
       <polygon
-        points="10,6 30,22 50,6 30,94"
+        points="3,8 30,15 57,8 30,85"
         fill="none"
         stroke="var(--outline-ink)"
         strokeWidth="5"

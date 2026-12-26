@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Backpack, CheckSquare, Coins, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Robux } from "@/components/mm2/Robux";
+import { TOK } from "@/components/mm2/Robux";
 import { SkinCard } from "@/components/mm2/SkinCard";
 import { useInventory } from "@/hooks/use-inventory";
 import { useWallet } from "@/hooks/use-wallet";
@@ -16,10 +16,10 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/inventar")({
   head: () => ({
     meta: [
-      { title: "My Inventory | MysteryDrop" },
-      { name: "description", content: "All the MM2 skins you unboxed – sell them for Robux." },
-      { property: "og:title", content: "My Inventory | MysteryDrop" },
-      { property: "og:description", content: "Your MM2 skins, most valuable first – sell them for Robux." },
+      { title: "My Inventory | BrainDrop" },
+      { name: "description", content: "All the BrainDrop skins you unboxed – sell them for TOK." },
+      { property: "og:title", content: "My Inventory | BrainDrop" },
+      { property: "og:description", content: "Your BrainDrop skins, most valuable first – sell them for TOK." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -53,7 +53,7 @@ function InventoryPage() {
     logHistory({ kind: "sell", skinIds: items.map((x) => x.skin.id), amount });
     setSelected([]);
     sfx.coin();
-    toast.success(`${t("inv.sold")} +${fmt(amount)} Robux`);
+    toast.success(`${t("inv.sold")} +${fmt(amount)} TOK`);
   };
 
   return (

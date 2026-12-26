@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 /** Robux coin icon (hexagon with a square hole), sized like a lucide icon. */
 export function Robux({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={cn("inline-block shrink-0", className)} aria-label="Robux">
+    <svg viewBox="0 0 24 24" className={cn("inline-block shrink-0", className)} aria-label="TOK">
       <path
         fillRule="evenodd"
         fill="currentColor"

@@ -76,3 +76,21 @@ describe("quick-pick buttons", () => {
     expect(pickTarget(0, skins, { multiplier: 2 })).toBeNull();
   });
 });
+
+import { liquidLevel, wheelOrigin } from "./upgrade";
+describe("bottom-up winning zone", () => {
+  it("starts at the bottom, reaches half height at 50% and the top at 100%", () => {
+    expect(liquidLevel(0)).toBe(91);
+    expect(liquidLevel(0.5)).toBeCloseTo(50);
+    expect(liquidLevel(1)).toBe(9);
+  });
+  it("a winning pointer lands below the liquid surface; a loss stays above", () => {
+    for (const chance of [0.1, 0.35, 0.55, 0.75]) {
+      for (const r of [0, 0.5, 0.999]) {
+        const y = (won: boolean) => 50 - 41 * Math.cos((wheelOrigin(chance) + landingSpot(won, chance, r)*360) * Math.PI/180);
+        expect(y(true)).toBeGreaterThan(liquidLevel(chance));
+        expect(y(false)).toBeLessThan(liquidLevel(chance));
+      }
+    }
+  });
+});

@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Robux } from "./Robux";
+import { TOK } from "./Robux";
 import { useWallet } from "@/hooks/use-wallet";
 import { usePromo } from "@/hooks/use-promo";
 import { logHistory } from "@/hooks/use-history";
@@ -95,93 +95,7 @@ export function DepositDialog({ open, onOpenChange }: { open: boolean; onOpenCha
 }
 
 function CryptoTab() {
-  const { t, fmt, lang } = useLang();
-  const wallet = useWallet();
-  const { rates, failed } = useLiveRates();
-  const [coin, setCoin] = useState<CoinId>("btc");
-  const [eur, setEur] = useState("10");
-  const amount = Number(eur.replace(",", "."));
-  const robux = cryptoDepositRobux(amount);
-  const coinInfo = COINS.find((c) => c.id === coin)!;
-  const rate = rates?.[coin];
-  const send = rate ? coinsToSend(amount, rate) : 0;
-  const euro = (n: number, digits = 2) =>
-    n.toLocaleString(lang === "en" ? "en-IE" : lang === "de" ? "de-DE" : "ru-RU", {
-      style: "currency",
-      currency: "EUR",
-      maximumFractionDigits: digits,
-    });
-
-  const pay = () => {
-    if (!robux) return;
-    wallet.earn(robux);
-    logHistory({ kind: "deposit", coin: COINS.find((x) => x.id === coin)?.symbol ?? String(coin), amount: robux });
-    sfx.coin();
-    toast.success(`${t("dep.success")}: +${fmt(robux)} Robux`);
-  };
-
-  return (
-    <div className="flex flex-col gap-4 pt-2">
-      <div>
-        <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("dep.coin")}</div>
-        <div className="grid grid-cols-2 gap-2">
-          {COINS.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => setCoin(c.id)}
-              className={cn("skin-card flex flex-col items-center gap-0.5 px-2 py-2.5", coin === c.id && "skin-card-active")}
-            >
-              <span className="font-display text-sm font-bold">{c.symbol}</span>
-              <span className="text-[10px] text-muted-foreground">{c.name}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-      <div>
-        <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("dep.amount")}</div>
-        <div className="flex flex-wrap gap-1.5">
-          {QUICK_EUR.map((n) => (
-            <Button key={n} size="sm" variant="chip" className={cn(amount === n && "border-gold text-foreground")} onClick={() => setEur(String(n))}>
-              {euro(n, 0)}
-            </Button>
-          ))}
-        </div>
-        <Input
-          inputMode="decimal"
-          value={eur}
-          onChange={(e) => setEur(e.target.value)}
-          className="mt-2 h-11 font-display text-lg"
-          aria-label={t("dep.amount")}
-        />
-        <p className="mt-1 text-xs text-muted-foreground">{t("dep.min", { n: euro(MIN_DEPOSIT_EUR, 0) })}</p>
-      </div>
-      <div className="flex flex-col gap-2 rounded-md border border-border bg-surface px-4 py-3">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-sm text-muted-foreground">{t("dep.youSend")}</span>
-          <span className="font-display text-lg font-bold tabular-nums">
-            {send ? `${send.toFixed(8)} ${coinInfo.symbol}` : "–"}
-          </span>
-        </div>
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-sm text-muted-foreground">{t("dep.youGet")}</span>
-          <span className="flex items-center gap-1 font-display text-xl font-bold text-robux">
-            <Robux className="h-5 w-5" /> {fmt(robux)}
-          </span>
-        </div>
-        <p className="text-[11px] text-muted-foreground">
-          {rate
-            ? t("dep.livePrice", { coin: coinInfo.symbol, eur: euro(rate) })
-            : failed
-              ? t("dep.priceError")
-              : t("dep.priceLoading")}
-        </p>
-      </div>
-      <Button variant="gold" size="xl" disabled={!robux} onClick={pay}>
-        {t("dep.payWith", { coin: coinInfo.symbol })}
-      </Button>
-    </div>
-  );
+  return <div className="flex flex-col items-center gap-3 py-12 text-center"><Clock className="h-10 w-10 text-gold" /><h2 className="text-xl">Пополнение TOK скоро появится</h2><p className="max-w-sm text-sm text-muted-foreground">Курс TOK к евро ещё не установлен. Сейчас можно активировать промокод.</p></div>;
 }
 
 function SkinsTab() {
@@ -210,7 +124,7 @@ function PromoTab() {
       logHistory({ kind: "promo", code: code.trim().toUpperCase(), amount: res.amount });
       setCode("");
       sfx.coin();
-      toast.success(`${t("promo.ok")} +${fmt(res.amount)} Robux`);
+      toast.success(`${t("promo.ok")} +${fmt(res.amount)} TOK`);
     } else {
       toast.error(res.reason === "used" ? t("promo.used") : t("promo.unknown"));
     }
