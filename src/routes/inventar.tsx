@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Backpack, CheckSquare, Coins, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { TOK } from "@/components/mm2/Robux";
+import { Robux } from "@/components/mm2/Robux";
 import { SkinCard } from "@/components/mm2/SkinCard";
 import { useInventory } from "@/hooks/use-inventory";
 import { useWallet } from "@/hooks/use-wallet";

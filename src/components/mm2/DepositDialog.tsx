@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { TOK } from "./Robux";
+import { Robux } from "./Robux";
 import { useWallet } from "@/hooks/use-wallet";
 import { usePromo } from "@/hooks/use-promo";
 import { logHistory } from "@/hooks/use-history";
