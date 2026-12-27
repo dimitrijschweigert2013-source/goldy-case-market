@@ -36,7 +36,7 @@ export function SkinCard({ skin, active, disabled, onClick, badge }: Props) {
           loading="lazy"
           width={256}
           height={256}
-          className="h-[82%] w-[82%] object-contain drop-shadow-[0_6px_8px_rgb(0_0_0/0.45)] transition-transform duration-200 group-hover:scale-105"
+          className="h-[82%] w-[82%] object-contain drop-shadow-[0_6px_8px_rgb(0_0_0/0.45)] transition-transform duration-200 "
         />
         <KindIcon className="absolute left-1.5 top-1.5 h-3 w-3 text-muted-foreground" />
         {active && (

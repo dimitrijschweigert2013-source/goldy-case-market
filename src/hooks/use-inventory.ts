@@ -3,7 +3,7 @@ import { STARTER_SKINS } from "@/lib/skins";
 
 export type InvItem = { uid: string; skinId: string };
 
-const KEY = "braindrop-inventory-v1";
+const KEY = "braindrop-brainrot-inventory-v2";
 const EMPTY: InvItem[] = [];
 const listeners = new Set<() => void>();
 

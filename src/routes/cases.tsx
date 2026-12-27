@@ -21,9 +21,9 @@ export const Route = createFileRoute("/cases")({
   head: () => ({
     meta: [
       { title: "BrainDrop — Кейсы" },
-      { name: "description", content: "Open Penny, Godly, Chroma and Ancient cases and win real BrainDrop knives and guns." },
+      { name: "description", content: "Открывай тематические кейсы BrainDrop и получай брейнротов." },
       { property: "og:title", content: "BrainDrop — Кейсы" },
-      { property: "og:description", content: "Open BrainDrop cases and win Godlies, Chromas and Ancients." },
+      { property: "og:description", content: "Брейнроты и мутации с ценами в TOK." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -53,7 +53,7 @@ function CasesPage() {
                 onClick={() => setOpenId(x.id)}
                 className="skin-card group flex flex-col items-center overflow-hidden p-4 text-center"
               >
-                <CaseArt c={x} className="transition-transform duration-300 group-hover:scale-105" />
+                <CaseArt c={x} className="transition-transform duration-300 " />
                 <span className="tier-text mt-2 font-display text-lg font-bold">{x.name}</span>
                 <span className="mt-1 flex items-center gap-1 font-display font-semibold text-robux">
                   <Robux className="h-4 w-4" /> {fmt(x.price)}
@@ -95,7 +95,7 @@ function CaseOpener({ c, onBack }: { c: CaseDef; onBack: () => void }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <button type="button" onClick={onBack} className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+      <button type="button" onClick={onBack} className="flex w-fit items-center gap-1 text-sm text-muted-foreground ">
         <ArrowLeft className="h-4 w-4" /> {t("cases.all")}
       </button>
       <section className="panel flex flex-col items-center gap-4 p-4 md:p-6" data-tier={c.tier}>

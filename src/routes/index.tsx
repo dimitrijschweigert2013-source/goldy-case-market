@@ -33,12 +33,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Stake your BrainDrop knives and guns, pick a target and let the pointer decide. Godlies, Chromas and Ancients.",
+          "Выбери брейнрота, новую цель и испытай свой шанс в BrainDrop.",
       },
       { property: "og:title", content: "BrainDrop — Апгрейд брейнротов" },
       {
         property: "og:description",
-        content: "Stake your BrainDrop skins, pick a target and let the pointer decide.",
+        content: "Апгрейд брейнротов с ценами в TOK.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -146,80 +146,24 @@ function UpgraderPage() {
     <main className="mx-auto max-w-7xl px-3 py-4 sm:px-4 sm:py-6">
       <div className="mb-5 flex items-end justify-between"><div><p className="mb-1 text-xs font-semibold uppercase tracking-[0.24em] text-gold">BRAINDROP / АПГРЕЙД</p><h1 className="text-3xl font-bold sm:text-4xl">Пора на новый уровень</h1><p className="mt-2 text-sm text-muted-foreground">Один брейнрот. Новая цель. Твой шанс.</p></div></div>
       {/* Upgrade stage */}
-      <section className="stage grid grid-cols-2 gap-3 p-3 sm:gap-4 sm:p-5 md:grid-cols-[1fr_260px_1fr] md:items-center md:p-6">
-        <ItemSlot
-          className="order-1"
-          icon={<Backpack className="h-3.5 w-3.5" />}
-          label={t("up.stake")}
-          skin={shownStake}
-          empty={t("up.pickSkins")}
-          onClear={selected && !spinning ? () => (setSelected(null), reset()) : undefined}
-          clearLabel={t("up.clear")}
-        />
-
-        {/* Wheel */}
-        <div className="order-3 col-span-2 flex w-full flex-col items-center gap-3 md:order-2 md:col-span-1">
-          <div className="w-full max-w-[240px]">
-            <UpgradeWheel
-              chance={spinning || result ? lastChance : chance}
-              rotation={rotation}
-              spinning={spinning}
-              target={target}
-              result={result}
-              spinMs={SPIN_MS}
-            />
+      <section className="upgrade-arena grid grid-cols-2 gap-3 p-3 sm:gap-5 sm:p-6 md:grid-cols-3 md:items-start">
+        <ItemSlot className="order-1" icon={<Backpack className="h-3.5 w-3.5" />} label={t("up.stake")} skin={shownStake} empty={t("up.pickSkins")} onClear={selected && !spinning ? () => (setSelected(null), reset()) : undefined} clearLabel={t("up.clear")} />
+        <div className="order-3 col-span-2 flex flex-col items-center gap-5 md:order-2 md:col-span-1">
+          <div className="w-full max-w-[360px] md:max-w-none md:pt-7">
+            <UpgradeWheel chance={spinning || result ? lastChance : chance} rotation={rotation} spinning={spinning} target={target} result={result} spinMs={SPIN_MS} />
           </div>
-          <div className="grid w-full max-w-[340px] grid-cols-6 gap-1.5">
-            {QUICK_MULTIPLIERS.map((m) => (
-              <Button
-                key={`x${m}`}
-                size="sm"
-                variant="chip"
-                className="h-8 px-0 font-display tabular-nums"
-                disabled={!stakeValue || spinning}
-                onClick={() => quickPick({ multiplier: m })}
-              >
-                x{m}
-              </Button>
-            ))}
-            {QUICK_CHANCES.map((c) => (
-              <Button
-                key={`p${c}`}
-                size="sm"
-                variant="chip"
-                className="h-8 px-0 font-display tabular-nums"
-                disabled={!stakeValue || spinning}
-                onClick={() => quickPick({ chance: c })}
-              >
-                {Math.round(c * 100)}%
-              </Button>
-            ))}
-          </div>
-          <Button
-            variant="gold"
-            size="xl"
-            className="w-full max-w-[340px]"
-            disabled={!validTarget || !selected || spinning}
-            onClick={spin}
-          >
+          <Button variant="gold" size="xl" className="w-full" disabled={!validTarget || !selected || spinning} onClick={spin}>
             <Zap /> {spinning ? t("up.spinning") : t("up.upgrade")}
-            {validTarget && !spinning && (
-              <span className="ml-1 rounded bg-background/25 px-1.5 py-0.5 text-xs tabular-nums">
-                x{multiplier.toFixed(2)}
-              </span>
-            )}
+            {validTarget && !spinning && <span className="ml-1 text-xs tabular-nums">x{multiplier.toFixed(2)}</span>}
           </Button>
         </div>
-
-        <ItemSlot
-          className="order-2 md:order-3"
-          icon={<Target className="h-3.5 w-3.5" />}
-          label={t("up.target")}
-          skin={target}
-          empty={t("up.pickTarget")}
-          onClear={target && !spinning ? () => (setTargetId(null), reset()) : undefined}
-          clearLabel={t("up.clear")}
-        />
+        <div className="order-2 flex min-w-0 flex-col gap-5 md:order-3">
+          <ItemSlot icon={<Target className="h-3.5 w-3.5" />} label={t("up.target")} skin={target} empty={t("up.pickTarget")} onClear={target && !spinning ? () => (setTargetId(null), reset()) : undefined} clearLabel={t("up.clear")} />
+          <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6">
+            {QUICK_MULTIPLIERS.map((m) => <Button key={`x${m}`} size="sm" variant="chip" className="h-12 px-0 font-display tabular-nums" disabled={!stakeValue || spinning} onClick={() => quickPick({ multiplier: m })}>x{m}</Button>)}
+            {QUICK_CHANCES.map((c) => <Button key={`p${c}`} size="sm" variant="chip" className="h-12 px-0 font-display tabular-nums" disabled={!stakeValue || spinning} onClick={() => quickPick({ chance: c })}>{Math.round(c * 100)}%</Button>)}
+          </div>
+        </div>
       </section>
 
       {target && !validTarget && stakeValue > 0 && !spinning && (
@@ -351,20 +295,20 @@ function ItemSlot({
             type="button"
             onClick={onClear}
             aria-label={clearLabel}
-            className="grid h-6 w-6 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            className="grid h-6 w-6 place-items-center rounded-md text-muted-foreground transition-colors  "
           >
             <X className="h-3.5 w-3.5" />
           </button>
         )}
       </div>
-      <div className={cn("slot relative flex aspect-square w-full max-w-[280px] flex-col items-center rounded-2xl p-4", skin && "slot-filled")}>
+      <div className={cn("slot relative flex aspect-square w-full flex-col items-center overflow-hidden rounded-xl p-2", skin && "slot-filled")}>
         {skin ? (
           <>
             <div className="z-10 w-full text-center">
               <div className="truncate font-display text-sm font-semibold text-foreground sm:text-lg">{skin.name}</div>
-              <div className="mt-1 flex items-center justify-center gap-1 text-sm font-semibold text-foreground"><Robux className="h-3.5 w-3.5" />{fmt(skin.value)}</div>
+              <div className="flex items-center justify-center gap-1 text-sm font-semibold text-foreground"><Robux className="h-3.5 w-3.5" />{fmt(skin.value)}</div>
             </div>
-            <img key={skin.id} src={skin.image} alt={skin.name} width={256} height={256} className="mt-auto h-[65%] w-[80%] object-contain" />
+            <img key={skin.id} src={skin.image} alt={skin.name} width={256} height={256} className="absolute inset-x-[4%] top-[18%] h-[80%] w-[92%] object-contain" />
           </>
         ) : <span className="m-auto px-2 text-center text-xs text-muted-foreground">{empty}</span>}
       </div>

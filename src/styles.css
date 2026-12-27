@@ -193,7 +193,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   transition: border-color 0.15s ease, transform 0.15s ease;
-  &:hover:not(:disabled) { border-color: var(--muted-foreground); }
+
 }
 @utility skin-card-active {
   border-color: var(--gold) !important;
@@ -316,4 +316,9 @@
   transform: scale(1.18);
   z-index: 5;
   filter: drop-shadow(0 0 14px color-mix(in oklab, var(--pointer) 70%, transparent));
+}
+
+@utility upgrade-arena {
+  border-radius: var(--radius);
+  background: radial-gradient(ellipse at 50% 50%, color-mix(in oklab, var(--gold-deep) 5%, transparent), transparent 65%);
 }

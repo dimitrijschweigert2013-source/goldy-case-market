@@ -1,20 +1,10 @@
 import { cn } from "@/lib/utils";
 
-/** Slim two-tone pointer that sits on the ring and points at it. */
+import bat from "@/assets/pixel-bat-pointer.png.asset.json";
+
+/** Pixel bat points inward, with its handle outside the ring. */
 export function Pointer({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 60 100" preserveAspectRatio="none" className={cn("drop-shadow-lg", className)} aria-hidden="true">
-      <polygon points="3,8 30,15 30,85" fill="var(--pointer-deep)" />
-      <polygon points="30,15 57,8 30,85" fill="var(--pointer)" />
-      <polygon
-        points="3,8 30,15 57,8 30,85"
-        fill="none"
-        stroke="var(--outline-ink)"
-        strokeWidth="5"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  return <img src={bat.url} alt="" width={64} height={320} className={cn("object-contain [image-rendering:pixelated]", className)} aria-hidden="true" />;
 }
 
 /** Small triangle marker for the case reel; `dir="down"` sits on top, `dir="up"` at the bottom. */

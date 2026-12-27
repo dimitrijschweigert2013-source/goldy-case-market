@@ -16,10 +16,10 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/inventar")({
   head: () => ({
     meta: [
-      { title: "My Inventory | BrainDrop" },
-      { name: "description", content: "All the BrainDrop skins you unboxed – sell them for TOK." },
-      { property: "og:title", content: "My Inventory | BrainDrop" },
-      { property: "og:description", content: "Your BrainDrop skins, most valuable first – sell them for TOK." },
+      { title: "Инвентарь | BrainDrop" },
+      { name: "description", content: "Твои брейнроты BrainDrop — выбирай и продавай за TOK." },
+      { property: "og:title", content: "Инвентарь | BrainDrop" },
+      { property: "og:description", content: "Брейнроты в твоём инвентаре, цены и продажа за TOK." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

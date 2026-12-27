@@ -50,7 +50,7 @@ export function SiteHeader() {
                 key={to}
                 to={to}
                 activeOptions={{ exact: !!exact }}
-                className="nav-link flex items-center gap-1.5 px-3 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
+                className="nav-link flex items-center gap-1.5 px-3 text-sm font-semibold text-muted-foreground transition-colors "
                 activeProps={{ className: "nav-link-active text-foreground" }}
               >
                 <Icon className="h-4 w-4" /> {t(label)}

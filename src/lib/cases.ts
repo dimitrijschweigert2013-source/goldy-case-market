@@ -47,21 +47,21 @@ const def = (id: string, name: string, tier: Skin["tier"], filter: (s: Skin) => 
 };
 
 /** Case pools are picked by rank (a frozen price snapshot), so they stay stable when market prices move. */
-const WINTER = /ice|snow|xmas|ginger|pepper|ever|sweater|winter|bauble|candy|sugar|lugercane|icicle|turkey/;
-const HALLOWEEN = /hallow|pump|bat|vampire|candle|spider|harvester|ghost|blood|corrupt|night|bone|death|logchopper|elderwood/;
+const WINTER = /ice|snow|xmas|ginger|pepper|ever|sweater|winter|bauble|candy|sugar|lugercane|icicle|turkey|christmas|santa|reindeer/;
+const HALLOWEEN = /hallow|pump|bat|vampire|candle|spider|harvester|ghost|blood|corrupt|night|bone|death|logchopper|elderwood|witch|skeleton|jack-o-lantern|zombie/;
 
 /** All paid cases, cheapest first. */
 export const CASES: CaseDef[] = [
-  def("penny-case", "Penny Case", "common", (s) => s.rank <= 30),
-  def("bronze-case", "Bronze Case", "uncommon", (s) => s.rank >= 20 && s.rank <= 80),
-  def("starter-case", "Starter Case", "rare", (s) => s.rank <= 150),
-  def("winter-case", "Winter Case", "uncommon", (s) => WINTER.test(s.id) && s.rank <= 3000),
-  def("halloween-case", "Halloween Case", "vintage", (s) => HALLOWEEN.test(s.id) && s.rank >= 25),
-  def("vintage-case", "Vintage Case", "vintage", (s) => s.rank >= 50 && s.rank <= 300),
-  def("gun-case", "Gun Case", "rare", (s) => s.kind === "Waffe" && s.rank >= 50),
-  def("knife-case", "Knife Case", "godly", (s) => s.kind === "Messer" && s.rank >= 100 && s.rank <= 3000),
-  def("godly-case", "Godly Case", "godly", (s) => s.tier === "godly"),
-  def("chroma-case", "Chroma Case", "chroma", (s) => s.tier === "chroma" || (s.tier === "godly" && s.rank >= 1000)),
-  def("unique-case", "Unique Case", "unique", (s) => s.rank >= 500),
-  def("ancient-case", "Ancient Case", "ancient", (s) => s.tier === "ancient" || s.tier === "unique"),
+  def("penny-case", "Монетный кейс", "common", (s) => s.rank <= 30),
+  def("bronze-case", "Бронзовый кейс", "uncommon", (s) => s.rank >= 20 && s.rank <= 80),
+  def("starter-case", "Стартовый кейс", "rare", (s) => s.rank <= 150),
+  def("winter-case", "Зимний кейс", "uncommon", (s) => WINTER.test(s.name.toLowerCase()) && s.rank <= 3000),
+  def("halloween-case", "Хэллоуин", "vintage", (s) => HALLOWEEN.test(s.name.toLowerCase()) && s.rank >= 25),
+  def("vintage-case", "Винтажный кейс", "vintage", (s) => s.rank >= 50 && s.rank <= 300),
+  def("gun-case", "Кейс мутаций", "rare", (s) => s.variant !== "base" && s.rank >= 50),
+  def("knife-case", "Кейс брейнротов", "godly", (s) => s.variant === "base" && s.rank >= 100 && s.rank <= 3000),
+  def("godly-case", "Божественный кейс", "godly", (s) => s.tier === "godly"),
+  def("chroma-case", "Хрома кейс", "chroma", (s) => s.tier === "chroma" || (s.tier === "godly" && s.rank >= 1000)),
+  def("unique-case", "Уникальный кейс", "unique", (s) => s.rank >= 500),
+  def("ancient-case", "Древний кейс", "ancient", (s) => s.tier === "ancient" || s.tier === "unique"),
 ].sort((a, b) => a.price - b.price);
